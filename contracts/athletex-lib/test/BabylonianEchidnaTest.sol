@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-pragma solidity >=0.4.0;
+pragma solidity 0.8.9;
 
 import '../libraries/Babylonian.sol';
 
@@ -14,7 +14,7 @@ contract BabylonianEchidnaTest {
     }
 
     function echidna_sqrtAlwaysLessThanMaxUint128() external view returns (bool) {
-        return sqrt < 2**128; // because (2**128)^2 > uint256(-1)
+        return sqrt < 2**128; // because (2**128)^2 > type(uint256).max
     }
 
     function echidna_sqrtSquaredAlwaysLteInput() external view returns (bool) {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-pragma solidity >=0.5.16;
+pragma solidity 0.8.9;
 
 import './FullMath.sol';
 import './Babylonian.sol';
@@ -94,7 +94,7 @@ library FixedPoint {
         if (self._x == other._x) {
             return uq112x112(uint224(Q112));
         }
-        if (self._x <= uint144(-1)) {
+        if (self._x <= type(uint144).max) {
             uint256 value = (uint256(self._x) << RESOLUTION) / other._x;
             require(value <= uint224(-1), 'FixedPoint: DIVUQ_OVERFLOW');
             return uq112x112(uint224(value));
@@ -123,7 +123,7 @@ library FixedPoint {
     // square root of a UQ112x112
     // lossy between 0/1 and 40 bits
     function sqrt(uq112x112 memory self) internal pure returns (uq112x112 memory) {
-        if (self._x <= uint144(-1)) {
+        if (self._x <= type(uint144).max) {
             return uq112x112(uint224(Babylonian.sqrt(uint256(self._x) << 112)));
         }
 

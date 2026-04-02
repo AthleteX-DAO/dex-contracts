@@ -1,4 +1,4 @@
-pragma solidity =0.6.6;
+pragma solidity 0.8.9;
 
 import '../athletex-core/interfaces/IAthleteXFactory.sol';
 import '../athletex-lib/libraries/TransferHelper.sol';
@@ -149,7 +149,7 @@ contract AthleteXRouter is IAthleteXRouter {
         bool approveMax, uint8 v, bytes32 r, bytes32 s
     ) external virtual override returns (uint amountA, uint amountB) {
         address pair = AthleteXLibrary.pairFor(factory, tokenA, tokenB);
-        uint value = approveMax ? uint(-1) : liquidity;
+        uint value = approveMax ? type(uint256).max : liquidity;
         IAthleteXPair(pair).permit(msg.sender, address(this), value, deadline, v, r, s);
         (amountA, amountB) = removeLiquidity(tokenA, tokenB, liquidity, amountAMin, amountBMin, to, deadline);
     }
@@ -163,7 +163,7 @@ contract AthleteXRouter is IAthleteXRouter {
         bool approveMax, uint8 v, bytes32 r, bytes32 s
     ) external virtual override returns (uint amountToken, uint amountAVAX) {
         address pair = AthleteXLibrary.pairFor(factory, token, WAVAX);
-        uint value = approveMax ? uint(-1) : liquidity;
+        uint value = approveMax ? type(uint256).max : liquidity;
         IAthleteXPair(pair).permit(msg.sender, address(this), value, deadline, v, r, s);
         (amountToken, amountAVAX) = removeLiquidityAVAX(token, liquidity, amountTokenMin, amountAVAXMin, to, deadline);
     }
@@ -200,7 +200,7 @@ contract AthleteXRouter is IAthleteXRouter {
         bool approveMax, uint8 v, bytes32 r, bytes32 s
     ) external virtual override returns (uint amountAVAX) {
         address pair = AthleteXLibrary.pairFor(factory, token, WAVAX);
-        uint value = approveMax ? uint(-1) : liquidity;
+        uint value = approveMax ? type(uint256).max : liquidity;
         IAthleteXPair(pair).permit(msg.sender, address(this), value, deadline, v, r, s);
         amountAVAX = removeLiquidityAVAXSupportingFeeOnTransferTokens(
             token, liquidity, amountTokenMin, amountAVAXMin, to, deadline

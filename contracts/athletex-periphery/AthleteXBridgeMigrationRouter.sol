@@ -1,4 +1,4 @@
-pragma solidity =0.6.6;
+pragma solidity 0.8.9;
 
 import "../athletex-core/interfaces/IAthleteXERC20.sol";
 import "../athletex-lib/libraries/TransferHelper.sol";
@@ -81,7 +81,7 @@ contract AthleteXBridgeMigrationRouter {
      * @param spenderAddress Who's going to spend the ERC20 token
      */
     function _allowToken(address tokenAddress, address spenderAddress) internal {
-        IAthleteXERC20(tokenAddress).approve(spenderAddress, type(uint).max);
+        IAthleteXERC20(tokenAddress).approve(spenderAddress, type(uint256).max);
     }
 
     /**
